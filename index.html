@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدار - منظومه کیهانی و پنل مدیریت</title>
+    <style>
+        body { background-color: #0b0f19; color: #ffffff; font-family: Tahoma, sans-serif; margin: 0; padding: 20px; text-align: center; }
+        .panel-badge { display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(45deg, #ff0055, #7a00ff, #00ffcc); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; animation: rgbBorder 3s infinite linear; margin: 15px 0; }
+        @keyframes rgbBorder { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+        .container { max-width: 600px; margin: 40px auto; background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px; box-shadow: 0 0 20px rgba(0,255,204,0.2); }
+        input { width: 80%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #444; background: #151a28; color: #fff; font-size: 14px; }
+        button { background: #00ffcc; color: #0b0f19; border: none; padding: 12px 25px; font-weight: bold; border-radius: 8px; cursor: pointer; font-size: 15px; margin-top: 10px; }
+        button:hover { background: #00b386; }
+        .tab-btn { background: #222b45; color: #fff; margin: 5px; padding: 8px 15px; }
+        .tab-btn.active { background: #00ffcc; color: #0b0f19; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>خوش آمدید به منظومه مدار</h1>
+        <div class="panel-badge">⭐ پنل مدیریت مالک (Madar)</div>
+        <p>سیستم پیشرفته ورود، ثبت‌نام و مدیریت رنک‌ها فعال است.</p>
+        
+        <div style="margin: 20px 0;">
+            <button class="tab-btn active" onclick="switchTab('login', event)">ورود</button>
+            <button class="tab-btn" onclick="switchTab('register', event)">ثبت‌نام</button>
+        </div>
+
+        <div id="auth-box">
+            <div id="login-form">
+                <h3>ورود به حساب کاربری</h3>
+                <input type="text" placeholder="نام کاربری"><br>
+                <input type="password" placeholder="رمز عبور"><br>
+                <button onclick="alert('ورود با موفقیت انجام شد!')">تایید و ورود</button>
+            </div>
+            
+            <div id="register-form" style="display:none;">
+                <h3>ثبت‌نام عضو جدید (رنک Member)</h3>
+                <input type="text" placeholder="نام کاربری جدید"><br>
+                <input type="password" placeholder="رمز عبور"><br>
+                <button onclick="alert('حساب کاربری با موفقیت ساخته شد!')">ثبت‌نام در مدار</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab, evt) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if(tab === 'login') {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('register-form').style.display = 'none';
+            } else {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            }
+            evt.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
