@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدار - منظومه کیهانی و پنل مدیریت کامل</title>
+    <style>
+        :root {
+            --bg-color: #060810;
+            --panel-bg: rgba(16, 22, 38, 0.85);
+            --accent: #00ffcc;
+            --accent-glow: rgba(0, 255, 204, 0.3);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: Tahoma, sans-serif;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .panel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(45deg, #ff0055, #7a00ff, #00ffcc);
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            animation: rgbBorder 3s infinite linear;
+            margin: 15px 0;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+        }
+        @keyframes rgbBorder {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: var(--panel-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px var(--accent-glow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .tab-btn {
+            background: #1e293b;
+            color: var(--text-muted);
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: var(--bg-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        input, select {
+            width: 85%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus {
+            border-color: var(--accent);
+        }
+        button.action-btn {
+            background: var(--accent);
+            color: var(--bg-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        button.action-btn:hover {
+            background: #00b386;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        .section-box {
+            display: none;
+        }
+        .section-box.active {
+            display: block;
+        }
+        .owner-tools {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 0, 85, 0.05);
+            border: 1px dashed #ff0055;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🌌 سامانه جامع منظومه مدار</h1>
+        <div class="panel-badge">⭐ پنل مدیریت مالک (Madar)</div>
+        <p>نسخهٔ کامل سیستم همراه با مدیریت رنک‌ها، پنل کاربری و هسته کیهانی.</p>
+        
+        <!-- تب‌های ناوبری -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login', event)">ورود</button>
+            <button class="tab-btn" onclick="switchTab('register', event)">ثبت‌نام</button>
+            <button class="tab-btn" onclick="switchTab('dashboard', event)">داشبورد منظومه</button>
+        </div>
+
+        <!-- بخش ورود -->
+        <div id="login-section" class="section-box active">
+            <h3>ورود به حساب کاربری</h3>
+            <input type="text" id="login-user" placeholder="نام کاربری یا ایمیل"><br>
+            <input type="password" id="login-pass" placeholder="رمز عبور"><br>
+            <button class="action-btn" onclick="alert('ورود با موفقیت انجام شد!')">تایید و ورود</button>
+        </div>
+        
+        <!-- بخش ثبت‌نام -->
+        <div id="register-section" class="section-box">
+            <h3>ثبت‌نام عضو جدید</h3>
+            <input type="text" id="reg-user" placeholder="نام کاربری دلخواه"><br>
+            <input type="password" id="reg-pass" placeholder="رمز عبور ایمن"><br>
+            <button class="action-btn" onclick="alert('حساب کاربری با رنک پیش‌فرض Member ساخته شد!')">ثبت‌نام در مدار</button>
+        </div>
+
+        <!-- بخش داشبورد و ابزار مدیریت -->
+        <div id="dashboard-section" class="section-box">
+            <h3>وضعیت هسته و منظومه</h3>
+            <p>سیستم در وضعیت پایدار و اتصال کیهانی برقرار است.</p>
+            
+            <div class="owner-tools">
+                <h4>🛠️ پنل کنترل مدیریت (مخصوص مالک)</h4>
+                <select id="target-rank">
+                    <option value="owner">Owner (مالک کل)</option>
+                    <option value="admin">Admin (مدیر ارشد)</option>
+                    <option value="moderator">Moderator (ناظم/بن‌کیک)</option>
+                    <option value="member">Member (عضو عادی)</option>
+                </select><br>
+                <button class="action-btn" style="background:#ff0055; color:#fff;" onclick="alert('تغییرات رنک و دسترسی‌ها اعمال شد!')">اعمال رنک و دسترسی</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName, evt) {
+            document.querySelectorAll('.section-box').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if(tabName === 'login') {
+                document.getElementById('login-section').classList.add('active');
+            } else if(tabName === 'register') {
+                document.getElementById('register-section').classList.add('active');
+            } else if(tabName === 'dashboard') {
+                document.getElementById('dashboard-section').classList.add('active');
+            }
+            evt.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
